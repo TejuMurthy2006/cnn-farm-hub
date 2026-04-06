@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import logo from '../logo.jpeg';
 
 function Navbar() {
@@ -19,6 +20,13 @@ function Navbar() {
     } catch(e) {}
   }
 
+  const links = [
+    { label: 'Home', path: '/' },
+    { label: 'Products', path: '/products' },
+    { label: 'About', path: '/about' },
+    { label: 'Contact', path: '/contact' },
+  ];
+
   return (
     <nav style={{
       position: 'sticky', top: 0, zIndex: 100,
@@ -27,7 +35,7 @@ function Navbar() {
       display: 'flex', justifyContent: 'space-between', alignItems: 'center',
       padding: '12px 32px'
     }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+      <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none' }}>
         <img src={logo} alt="CNN Farm Hub" style={{
           height: 52, width: 'auto',
           borderRadius: '50%',
@@ -38,20 +46,20 @@ function Navbar() {
           <h1 style={{ fontSize: 18, fontWeight: 800, color: '#fff' }}>CNN Farm Hub</h1>
           <p style={{ fontSize: 11, color: '#8bc34a' }}>Fresh from Our Farm</p>
         </div>
-      </div>
+      </Link>
 
       <div className="hidden md:flex" style={{ gap: 28 }}>
-        {['Home','Products','About','Contact'].map(item => (
-          <a key={item} href={'#' + item.toLowerCase()}
+        {links.map(item => (
+          <Link key={item.label} to={item.path}
             onClick={playClick}
             style={{ color: '#ccc', textDecoration: 'none', fontSize: 14, fontWeight: 500, cursor: 'pointer' }}
             onMouseEnter={e => e.target.style.color='#8bc34a'}
             onMouseLeave={e => e.target.style.color='#ccc'}
-          >{item}</a>
+          >{item.label}</Link>
         ))}
       </div>
 
-      <a href="https://wa.me/919999999999?text=Hi I want to order from CNN Farm Hub"
+      <a href="https://wa.me/918618854283?text=Hi I want to order from CNN Farm Hub"
         target="_blank" rel="noreferrer"
         onClick={playClick}
         style={{
@@ -75,10 +83,11 @@ function Navbar() {
           display: 'flex', flexDirection: 'column', gap: 12,
           borderBottom: '1px solid #2d6a2d'
         }}>
-          {['Home','Products','About','Contact'].map(item => (
-            <a key={item} href={'#' + item.toLowerCase()}
+          {links.map(item => (
+            <Link key={item.label} to={item.path}
+              onClick={() => { setIsOpen(false); playClick(); }}
               style={{ color: '#ccc', textDecoration: 'none', fontSize: 15 }}
-            >{item}</a>
+            >{item.label}</Link>
           ))}
         </div>
       )}

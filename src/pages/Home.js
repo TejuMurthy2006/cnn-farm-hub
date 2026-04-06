@@ -283,8 +283,8 @@ function Home() {
           gap: 20, maxWidth: 800, margin: '0 auto'
         }}>
           {[
-            { icon: "📱", title: "WhatsApp", info: "+91 99999 99999" },
-            { icon: "📧", title: "Email", info: "info@cnnfarmhub.com" },
+            { icon: "📱", title: "WhatsApp", info: "+91 8618854283" },
+            { icon: "📧", title: "Email", info: "cnnfarmhub@gmail.com" },
             { icon: "📍", title: "Location", info: "Village Farm, India" },
           ].map(c => (
             <div key={c.title} onClick={playClick} style={{
